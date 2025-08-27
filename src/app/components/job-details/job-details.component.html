@@ -1,0 +1,11 @@
+<div class="container">
+  <h1>Job Listings</h1>
+  @for (job of jobs; track job.id) {
+  <div class="card">
+    <h3>{{ job.title }}</h3>
+    <div>
+      <span>{{ job.by }} | {{ job.postedTime | date: 'medium' }}</span>
+    </div>
+  </div>
+  }
+</div>
