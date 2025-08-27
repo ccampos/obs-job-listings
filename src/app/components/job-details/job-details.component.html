@@ -2,10 +2,15 @@
   <h1>Job Listings</h1>
   @for (job of jobs; track job.id) {
   <div class="card">
+    @if (job.url) {
+    <h3><a [href]=job.url>{{ job.title }}</a></h3>
+    } @else {
     <h3>{{ job.title }}</h3>
+    }
     <div>
       <span>{{ job.by }} | {{ job.postedTime | date: 'medium' }}</span>
     </div>
   </div>
   }
+  <button (click)="handleClick()">Load More Jobs</button>
 </div>
